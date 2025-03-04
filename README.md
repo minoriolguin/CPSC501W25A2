@@ -1,3 +1,5 @@
-Project files and structure for CPSC 501 W25 A2
-
-Your readme.md for your project should include the expected base identifying information about the assignment, but also the source/rights to the dataset used in the Main part of assignment. 
+## Participation 2
+<p> Where your dataset is coming from (if online a link)
+Evidence that you have the rights to use that dataset (be specific for example Creative Commons Licence)
+Statements of how your data fulfills the requirements
+A screenshot of your data so we can judge if your statements in 3 are valid </p>
