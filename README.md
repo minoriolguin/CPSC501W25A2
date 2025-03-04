@@ -1,6 +1,6 @@
 ## Participation 2
 #### Calories Burnt Prediction Dataset
-[Calories Burnt Prediction Dataset](https://www.kaggle.com/datasets/ruchikakumbhar/calories-burnt-prediction)
+[Calories Burnt Prediction Dataset https://www.kaggle.com/datasets/ruchikakumbhar/calories-burnt-prediction](https://www.kaggle.com/datasets/ruchikakumbhar/calories-burnt-prediction)
 
 <p> I will be using the calories burnt prediction dataset that I found on kaggle with a Creative Commons (CC:0 public domain) Licence. </p>
 
