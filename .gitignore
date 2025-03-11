@@ -9,6 +9,8 @@
 /misc.xml
 /.idea/
 .idea
-./Part 1/env
+./env
 
 .DS_STORE/
+.DS_Store
+env/*
