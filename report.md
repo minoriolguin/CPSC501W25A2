@@ -35,11 +35,13 @@ print(statistics)
 ```
 ### Screenshots of program output
 <img src="images/missing_duplicate_data.png" alt="" width="250"/>
+
 <img src="images/general_stats_data.png" alt="" width="800"/>
 
 ### Analysis of output 
 <p> However, the output showed 🟢 (clean) data. The only thing that I found unusual was the minimum for Calories Burned was 1.0. At first, I thought this was a mistake, but I checked the data manually, (ctrl + f ftw), and found that each of these 1.0 Calories Burned corresponded to workouts with a duration of 1 min. I decided that this was ok, even if it is a bit unusual for a person to do a 1 minute workout. </p>
 
+### Data Visualization
 <p> For the data visualization, I decide to start by making a pair plot to see if there were any correlations that were visible, I found that heart rate, body temp, and duration (of workout) seemed to have the strongest correlation visually with calories burned, so I chose to represent these 3 relationships in my data visualizations. </p>
 
 ### Visual 1: Calories Burned with relation to Body Temp

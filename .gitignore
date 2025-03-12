@@ -14,3 +14,4 @@
 .DS_STORE/
 .DS_Store
 env/*
+env/bin/
