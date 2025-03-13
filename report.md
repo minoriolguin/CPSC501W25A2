@@ -46,17 +46,17 @@ print(statistics)
 
 ### Visual 1: Calories Burned with relation to Body Temp
 #### plot1.jpg
-![plot 1](Main/Main%20Stage%201/plot1.jpg)
+![plot 1](Main/Stage%201/plot1.jpg)
 <p> This visual shows the relationship between Body Temp and Calories Burned. The graph clearly shows that as a persons body temperature increases, the amount of calories they burned also increases. I added in the gender hue to see if this was also a factor, however, it doesn't see to have any affect as the two lines are very closely aligned. There does appear to be a strong correlation between calories burned and body temperature, which makes sense to me. I did look into appropriate body temperatures during exercise as I though 41 degrees was quite high, but it seems close to the temperature (40.0 degrees) that the US national institute of health is claiming to be normal based on individual factors (https://www.ncbi.nlm.nih.gov/books/NBK499843/). </p>
 
 ### Visual 2: Calories Burned with relation to Workout Duration
 #### plot2.jpg
-![plot 2](Main/Main%20Stage%201/plot2.jpg)
+![plot 2](Main/Stage%201/plot2.jpg)
 <p> This scatter plot shows that the duration of the workout has a correlation to the amount of calories burned. As we can see the shortest workouts have the lowest amount of calories burned and aside from a couple outliers, the longest workouts have the highest amount of calories burned. While this is expected behavior, it is interesting to see that gender does not have much of an impact. It does look like female data points tend to be closer to the mean and less likely to have outliers. I do think it is unusual that they have workouts of duration 1.0 minutes long or any number less than 5.0. </p>
 
 ### Visual 3: Calories Burned with relation to Heart Rate
 #### plot3.jpg
-![plot 3](Main/Main%20Stage%201/plot3.jpg)
+![plot 3](Main/Stage%201/plot3.jpg)
 <p> The third visual is of heart rate in correlation to calories. The graph clearly shows an increase in calories burned with an increase in heart rate. The heart rates seem pretty standard for what I've experienced myself when working out. I did not feel the need to look further into them. Here, we can see that again, gender does not have much of an impact on the calories burned and heart rate graph, however there is a slight difference as we get to the higher heart rates where the male group seems to have slightly better caloric burn as the heart rate increases, while the female group also does, it remains a bit below the male groups mean. </p>
 
 ## Main 2
