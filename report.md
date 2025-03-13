@@ -192,5 +192,54 @@ model = tf.keras.models.Sequential([
   ])
 ```
 # Part 2
+##### Note: This section was adapted from a previous assignment I wrote for CPSC 433
+### Lines of Code Added to predict_test.ipynb
+
+```python 
+    model = tf.keras.models.load_model(sys.argv[2])
+
+    prediction = model.predict(img)[0]
+    predicted_label = np.argmax(prediction)
+```
+<p> Denoted by "# added code here" and "# end added code" in predict_test.ipynb for clarity. </p>
+
+### Description of Partial Model 
+<p> My MNIST-Complete accuracy was 98.5% and from there without any changes, my notMNIST-Partial model had a Train/Test Accuracy of 92.8% / 94.3%. </p>
+
+<p> The model is a sequential model, first an input layer flattens the 28x28 pixel image, which is necessary for the following layers which expect a 1D input. It’s a feed-forward network so the neurons are passed forward to the next layer without any cycling. The optimizer is ‘adam’ and the loss function is ‘sparse categorical crossentropy’, the model goes through 25 epochs. The Adam optimizer is known to work well with images and the sparse categorical crossentropy loss function works well with multi-class classification with labels.  The input layer is followed by 3 hidden layers and one output layer. The first hidden layer is a fully connected dense layer which has 256 neurons and a relu activation function.  The Rectified Linear Unit (relu) activation function recognized when the desired features are present and treats their presence as linear and when those features aren’t present it’s treated as 0. This method helps the model to focus and retain data on features and patterns that are useful. This layer is followed by a dropout function which deactivates the neurons at random, the function deactivates 0.3 (30%) of the neurons before passing on the data to the next layer. The second hidden layer consists of a Dense function containing 128 neurons, and a relu activation function. This layer is also followed by a dropout function which randomly deactivates 0.2 (20%) of the neurons before passing on the data to the next layer. The final hidden layer has a Dense function with 64 neurons and a relu activation function. This layer feeds directly into the output layer, which is a dense layer with 10 neurons, one for each class in the data set and a softmax activation function which allows the model to calculate probabilities for each class. </p>
+
+### Original Partial Model Label and the Three Images
+<p> This test set is taken from notMNIST it includes the image indices 85, 127, and 654. The first image depicts a C in cursive like font, the partial model was 55% confident that it was the letter I. The second image depicts a letter B, but the top of the B does look like the letter D, the partial model is 29% confident that the B is a D. However, it was unsure about which letter it was, as the percentage was fairly spread between A, B, J and D, while to me, it is clearly a B. The last image in the dataset I chose, is a J, it mislabeled it as an I and did so with a confidence of 53%, I recognize it as a J, and it's not surprising to me that the model struggled with this one because it's cursive. 
+
+Below are screenshots of the model’s results: </p>
+<img src="Images/notMNIST_incorrect_results.png" alt="" width="300"/>
+
+### Changes to the Model and How/Why the Improved the Performance
+<p> The first change I made, shown below, I added a layer to include a 512 layer because I thought that more neurons would help increase the accuracy, but it decreased the accuracy. I changed the Dropout layers and Dense layers multiple times, failing to reach 95% accuracy. </p>
+
+``` python
+model = tf.keras.models.Sequential([
+  tf.keras.layers.Flatten(input_shape=(28, 28, 1)),
+  tf.keras.layers.Dense(512, activation='relu'),
+  tf.keras.layers.Dropout(0.5),
+  tf.keras.layers.Dense(256, activation='relu'),
+  tf.keras.layers.Dropout(0.3),
+  tf.keras.layers.Dense(128, activation='relu'),
+  tf.keras.layers.Dropout(0.2),
+  tf.keras.layers.Dense(10, activation='softmax')
+])
+```
+<p> After looking through the slides (from CPSC 433), I decided to pivot and implement a CNN model because they are better at image recognition. I ended up basing my code off Alexnet. The first implementation resulted in a 94.8% accuracy for the test set. I decided to stick with this model and adjusted the amount of convolution layers, the dropout amount, and the pool size. After many adjustments, the model was evaluating the test set at 96.2% accuracy consistently. 
+	
+The improvement shown between the two models is drastic and is a result from using convolution layers, batch normalization, and max pooling. I ended up leaving the activation function as relu because that’s what the Alexnet activation function was, and it was delivering the desired results. The dropout rates stayed mostly consistent, I did make them all the same, versus before having the one dropout rate higher. 
+
+My new model is also a sequential feed-forward model which does not contain any cycling or loops. The model works quite a bit differently than the first model I used. This model consists of an input layer, 2 convolution layers, 1 dense layer and 1 dense output layer. The optimizer being used is still Adam and the loss function remains sparse categorical crossentropy, I left these the same as the problem hadn’t changed so these still seemed like the most suitable functions for optimization and loss as it was still a multi-class classification with labels and still based on an image dataset. The epochs remained at 20 as after that, I began to notice overfitting as the training accuracy would increase but the test accuracy would decrease, likely being a result of the model focusing on learning the training data really well and not being able to recognize new data. 
+
+The input layer is the first convolution layer in this model, the kernel size is 3x3, giving the convolution layer a 3x3 filter for the model to scan the image and detect features, this layer has 64 filters, and I specified the input shape here because I no longer have the flatten to begin. This layer includes a batch normalization function that helps with regularization and prevents overfitting, the relu function is still being used in this model. After the activation, I have a max pooling function which helps average and map data. The last part of the convolution layer includes a dropout layer which randomly deactivates 20% of all neurons. The second convolution layer is the same as the first layer, the only difference is there is 32 neurons instead of 64. The third layer includes a flatten for a dense function which can only take 1D input, the dense layer has 256 neurons, this layer also has batch normalization and uses the relu activation function, followed by a 20% dropout function. The last layer is the output layer, the output layer has a dense function which has 10 neurons for each class and has the softmax activation function so the model can calculate the probabilities for each class. </p>
+
+### New Complete Model Label and the Three Images
+<p> After my adjustments, my model had a training and test accuracy of 98.4% / 96.2%. As shown in the images below the improvement from notMNIST-Partial.keras to notMNIST-Complete.keras was significant. While notMNIST-Partial.keras incorrectly guessed that the first image was an G with 47% confidence, the second image was a D with 37% confidence and the third image was an I with 53% confidence. notMNIST-Complete.keras clearly identifies all 3 images correctly with 100% accuracy for image 2 and image 3, and 88% for image 1. Overall the model shows significant improvement in identifying the selected images which as a human, I can easily classify as the correct classes. </p>
+
+<img src="Images/notMNIST_correct_results.png" alt="" width="300"/>
 
 # Part 3
