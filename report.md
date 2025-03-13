@@ -105,7 +105,7 @@ model.fit(x_train, y_train, epochs=10, batch_size=128, validation_data=(x_test, 
 
 ### Current Accuracy 
 
-<img src="images/stage2_MAE.png" alt="" width="400"/>
+<img src="Images/stage2_MAE.png" alt="" width="400"/>
 <p> The current accuracy of my data I have a rough train MAE of 2.3371 and a rough test MAE of 2.3371 as well. These outputs when perfect will be 0.0. Based on the current MAE's we can see there is some room for improvement here. The mean average error measures how many calories off from the actual value that the model is guessing. This is surprisingly accurate (imo) due to the simplicity of the model. </p>
 
 ## Main 3
