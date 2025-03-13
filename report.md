@@ -60,13 +60,53 @@ print(statistics)
 <p> The third visual is of heart rate in correlation to calories. The graph clearly shows an increase in calories burned with an increase in heart rate. The heart rates seem pretty standard for what I've experienced myself when working out. I did not feel the need to look further into them. Here, we can see that again, gender does not have much of an impact on the calories burned and heart rate graph, however there is a slight difference as we get to the higher heart rates where the male group seems to have slightly better caloric burn as the heart rate increases, while the female group also does, it remains a bit below the male groups mean. </p>
 
 ## Main 2
+### Choice of Columns for Input and Output Variables
+<p> For the model, I chose to do a regression model with continuous values for prediction data. I chose the Age, Height, Weight, Duration, Heart_Rate, and Body_Temp as numeric input variables. For the numeric output variable, I chose to do Calories (calories burned). I ended up dropping the Gender and User_ID columns as Gender is categorical and will be added in later, and User_ID is not relevant to the amount of Calories burned. Overall, I chose to keep the variables that had an impact on the Calories column. I chose Calories as the target column because given the dataset, it seems like the most useful thing to predict as many people who work out probably are easily able to record all the other variables, and rely on those metrics to estimate their caloric burn in the real world. </p>
 
-You must discuss your choice: of what columns you chose for
-this simple model as input and output variables and why (paragraph), what choices you made
-when splitting data into train/test (paragraph), what choices you made in your simple model
-design (paragraph), what hyper-parameters your chose (paragraph), and discuss the current
-accuracy of your model on the training and test data (paragraph). (There is no required
-accuracy here for training or test data.)
+### Data Splitting Decisions
+
+```python 
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.14, random_state=42
+)
+```
+<p> I ended up splitting the data using a sci-kit train test split with random state, as the dataset is of a decent size, I wanted there to be a lack of bias and thought a random split would be best. Also, based on a previous class, I made the test size to be 1/7th (~14%) of the size of the dataset which resulted in 12900 train set size and 2100 test set size. </p>
+
+### Model Design
+ what choices you made in your simple model design (paragraph),
+
+```python 
+# Sequential model with 3 hidden layers with activation function relu, no flatten layer was needed as the input was a 1D array
+model = tf.keras.Sequential([
+    # first hidden layer, with 256 neurons firing, followed by a dropout layer of 30%
+    tf.keras.layers.Dense(256, activation='relu'),
+    tf.keras.layers.Dropout(0.3),
+    # second hidden layer, with 128 neurons firing, followed by a dropout layer of 20%
+    tf.keras.layers.Dense(128, activation='relu'),
+    tf.keras.layers.Dropout(0.2),
+    # third hidden layer, with 64 neurons firing
+    tf.keras.layers.Dense(64, activation='relu'),
+    # output layer, outputs a single number with linear activation function
+    tf.keras.layers.Dense(1, activation='linear') 
+])
+```
+<p> I ended up using a similar model to the model I created in MNIST-Starter.ipynb, the only differences being the lack of a flatten layer and a different output layer. These differences are because of the different input and output format of the data. Where MNIST was images, this is an input of numeric data that is already changed into a 1D array. The output is different as well because I expect the model to return a single float, rather than a classification. The dropout layers are set to 30% and 20% to reduce any change of overfitting. The relu activation function was selected for all the dropout and dense layers. The hidden layers have 256, 128 and 64 neurons, I tried adjusting a few numbers and decided that this was a good starting point for the dataset so there's still room for improvement in subsequent stages.  </p>
+
+### Hyper-parameters
+
+```python 
+# Adam optimizer selected with Mean Squared Error loss function, measured accuracy by the Mean Average Error 
+model.compile(optimizer='adam', loss='mse', metrics=['mae']) 
+
+# Decided on 10 epochs for this model as it is just a start, batch size of 128 larger than the default of 32 because it accelerates the training process
+model.fit(x_train, y_train, epochs=10, batch_size=128, validation_data=(x_test, y_test), verbose=2)
+```
+<p> I ended up using the adam optimizer because of it's flexibility and efficiency with training. I used a loss function of MSE as I found this was the best option for regression models with continuous target variables. The metric for accuracy used is MAE (mean average error), I found on Scikit-learn that this is the most common way to measyre accuracy for a model like this. For the epochs, I chose 10 epochs for a starting point, I know that I'll be able to adjust this in later stages and find a more refined number that will optimize results, I found increasing from 10-30 already shows significant improvements. For the batch size, I ended up choosing 128 because it speeds up the learning process. The training was running quite fast, so I decided to increase the batch size. </p>
+
+### Current Accuracy 
+
+<img src="images/stage2_MAE.png" alt="" width="400"/>
+<p> The current accuracy of my data I have a rough train MAE of 2.3371 and a rough test MAE of 2.3371 as well. These outputs when perfect will be 0.0. Based on the current MAE's we can see there is some room for improvement here. The mean average error measures how many calories off from the actual value that the model is guessing. This is surprisingly accurate (imo) due to the simplicity of the model. </p>
 
 ## Main 3
 
