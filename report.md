@@ -8,7 +8,7 @@
 3. 8 of which are used as input columns.
 4. 7 of the columns are numerical input.
 5. 1 input column is text/category based.
-6. The output/target column is colories burnt which is a numerical column.
+6. The output/target column is calories burnt which is a numerical column.
 7. The dataset consists of 15000 rows of data.
 <p> See README.md for a snapshot of the data. </p>
 
@@ -66,7 +66,84 @@ print(statistics)
 ## Main 4
 
 # Part 1
+### Hyper-parameters 
+```python 
+# Original hyper-parameters from MNIST-Starter.ipynb
+model.compile(optimizer='sgd', loss='sparse_categorical_crossentropy', metrics=['accuracy'])
+model.fit(x_train, y_train, epochs=1, verbose=2) 
 
+# My models hyper-parameters 
+# Changes made include the optimizer and the number of epochs 
+model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])
+model.fit(x_train, y_train, epochs=25, verbose=2)
+```
+<p> The hyper-parameters for my model include the adam optimizer, sparse_categorical_crossentropy loss function, accuracy metric, and 25 epochs. I changed from sgd to the adam optimizer based on a comment in lecture that said almost all neural networks use the adam optimizer, and because it is know to be a good option for learning with little memory required with high efficiency. The accuracy metric allows the model to track accuracy during training. The sparse categorical crossentroy calculates the loss between the labels and the predictions (https://keras.io/api/losses/probabilistic_losses/#sparsecategoricalcrossentropy-class). The number of epochs in my model seemed to produce optimal results around 25 epochs. </p>
+
+### Model
+```python
+# Original model from MNIST-Starter.ipynb
+print("--Make model--")
+model = tf.keras.models.Sequential([
+  tf.keras.layers.Flatten(input_shape=(28, 28)),
+  tf.keras.layers.Dense(10, activation='softmax')
+])
+
+# My model 
+# Changes made include addition of 3 dense layers with relu activation function and 2 dropout layers
+print("--Make model--")
+model = tf.keras.models.Sequential([
+  tf.keras.layers.Flatten(input_shape=(28, 28)),
+  tf.keras.layers.Dense(256, activation='relu'),
+  tf.keras.layers.Dropout(0.3),
+  tf.keras.layers.Dense(128, activation='relu'),
+  tf.keras.layers.Dropout(0.2),
+  tf.keras.layers.Dense(64, activation='relu'),
+  tf.keras.layers.Dense(10, activation='softmax')
+  ])
+```
+<p> My model is a sequential model that includes an input layer that flattens the MNIST images into a 1D array, 3 hidden dense layers using the relu activation function, 2 dropout layers to help reduce overfitting, and an output layer with softmax activation that has 10 neurons to classify the images in one of ten categories (digits 0-9). The first hidden dense layer has 256 neurons, the second one has half that amount at 128 neurons and the thrid has half of the second's amount with 64. The first dropout is set to a rate of 30% while the second one is set to 20%.  </p>
+
+### Results
+
+<p> Overall, my model show significant performance improvement with a test accuracy of 98.5%. The biggest improvement occurred with the change of the sgd to adam optimizer which was the first change I made and it changed the test accuracy from 88% to 91.5%. </p>
+
+```python 
+# Original model optimizer from MNIST-Starter.ipynb
+model.compile(optimizer='sgd', loss='sparse_categorical_crossentropy', metrics=['accuracy'])
+
+# My models optimizer changed from sgd to adam
+model.compile(optimizer='adam', loss='sparse_categorical_crossentropy', metrics=['accuracy'])
+```
+<p>I ended up adding in layers one at a time, and with each layer I changed the amount of neurons to find an optimal amount. I found that the results were not always what I expected, for example, increasing the epochs beyond 25 led to a reduction in test data accuracy, while 20-24 epochs would give 97.8-98.3% accuracy. Changing the neurons to less or more also led to a reduction in accuracy. </p> 
+
+```python 
+# Original hyper-parameters from MNIST-Starter.ipynb
+model.fit(x_train, y_train, epochs=1, verbose=2) 
+
+# My model: Changed the number of epochs from 1 to 25
+model.fit(x_train, y_train, epochs=25, verbose=2)
+```
+<p> Additionally the dropout layers were necessary because the model began to show signs of overfitting potentially because of the high amount of neurons that I used. I found that the first dropout layer of 30% already led to significant improvements in the test data accuracy while the training data accuracy went down slightly, it was more aligned with the test data results after adding in the dropout layers. </p>
+
+```python
+# Original model from MNIST-Starter.ipynb
+model = tf.keras.models.Sequential([
+  tf.keras.layers.Flatten(input_shape=(28, 28)),
+  tf.keras.layers.Dense(10, activation='softmax')
+])
+
+# My model 
+# Changes made include addition of 3 dense layers with relu activation function and 2 dropout layers
+model = tf.keras.models.Sequential([
+  tf.keras.layers.Flatten(input_shape=(28, 28)),
+  tf.keras.layers.Dense(256, activation='relu'),
+  tf.keras.layers.Dropout(0.3),
+  tf.keras.layers.Dense(128, activation='relu'),
+  tf.keras.layers.Dropout(0.2),
+  tf.keras.layers.Dense(64, activation='relu'),
+  tf.keras.layers.Dense(10, activation='softmax')
+  ])
+```
 # Part 2
 
 # Part 3
