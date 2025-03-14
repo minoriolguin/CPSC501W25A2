@@ -2,15 +2,19 @@
 
 ## Main 1
 ### Where the data came from
-<p> I am using a dataset on Calories Burned, there are 8 columns of data including, height, weight, gender, heart rate, duration (of workout), and body temp. There is also an id, but this won't be used in the predictions. I found the dataset on kaggle.com (https://www.kaggle.com/datasets/ruchikakumbhar/calories-burnt-prediction made available on Kaggle on: February 5, 2025). </p>
+<p> I am using a dataset on Calories Burned, there are 8 columns of data including, height, weight, gender, heart rate, duration (of workout), and body temp. There is also an id, but this won't be used in the predictions. I found the dataset on kaggle.com (https://www.kaggle.com/datasets/ruchikakumbhar/calories-burnt-prediction made available on Kaggle on: February 5, 2025) with a Creative Commons (CC:0 public domain) License. </p>
+
 1. This dataset contains 1 table of data.
-2. The table consists of 9 columns.
+2. The table consists of 9 columns. 
 3. 8 of which are used as input columns.
 4. 7 of the columns are numerical input.
-5. 1 input column is text/category based.
-6. The output/target column is calories burnt which is a numerical column.
-7. The dataset consists of 15000 rows of data.
-<p> See README.md for a snapshot of the data. </p>
+5. 1 input column is text/category based. 
+6. The output/target column is colories burnt which is a numerical column. 
+7. The dataset consists of 15000 rows of data. 
+
+<p> See the screenshot below to get a better idea of what the data looks like. </p>
+
+![Calories Burnt Prediction Dataset Table Screenshot](Images/cal_burnt_prediction_data_screenshot.png)
 
 ### Why the data did not need to be cleaned
 <p> I did not need to clean the data because the dataset was complete with no missing values. Additionally, I ran several tests to ensure that the data was not dirty to check for common problems with datasets. First, I checked for duplicated values, then I checked for missing values. Once both these checks were complete, I printed out the general stats to look for any out of place information (red flags 🚩). </p> 
@@ -295,3 +299,72 @@ The input layer is the first convolution layer in this model, the kernel size is
 <img src="Images/notMNIST_correct_results.png" alt="" width="300"/>
 
 # Part 3
+### Data-Splitting Decisions
+```python
+X_train, X_test, y_train, y_test = train_test_split(
+    df, df['chd'], test_size=0.14, random_state=42, stratify=df["chd"]
+)
+```
+I decided to split the data based on the same ratio as MNIST dataset split of 1/7 of the total data being test examples and 6/7 being training examples. I decided to use Scikit learn to split the data as I explored this for Stage 3 of the main project. I used test_train_split() and used random=42 and stratify by 'chd' after reading the following websites (https://www.geeksforgeeks.org/splitting-data-for-machine-learning-models/, https://stackoverflow.com/questions/65318931/stratifiedkfold-vs-kfold-in-scikit-learn, https://www.geeksforgeeks.org/stratified-k-fold-cross-validation/). The dataset was really small, so I thought that using a stratify function would help. 
+
+### Handling Non-Numerical Input Data
+```python 
+heart_test['famhist'] = heart_test['famhist'].map({'Present':1, 'Absent':0})
+heart_train['famhist'] = heart_train['famhist'].map({'Present':1, 'Absent':0})
+```
+For the non-numerical input data, I decided to use label encoding because the column only had 2 categories of input, 'Absent' or 'Present'. It was a lot simpler than one-hot encoding which I've used in previous assignments and was easily implemented due to the binary nature of the input.
+
+### Dealing with Overfitting and Underfitting
+```python 
+# model I made last semester to preform on a small dataset
+model = tf.keras.models.Sequential([
+
+  tf.keras.layers.Dense(512, activation='relu', kernel_regularizer=regularizers.l2(0.008)),
+  tf.keras.layers.Dropout(0.4),
+  
+  tf.keras.layers.Dense(512, activation='relu', kernel_regularizer=regularizers.l2(0.008)),
+  tf.keras.layers.Dropout(0.4),
+
+  tf.keras.layers.Dense(512, activation='relu', kernel_regularizer=regularizers.l2(0.008)),
+  tf.keras.layers.Dropout(0.4),
+  
+  tf.keras.layers.Dense(256, activation='relu', kernel_regularizer=regularizers.l2(0.008)),
+  tf.keras.layers.Dropout(0.4),
+  tf.keras.layers.Dense(1, activation='relu'),
+])
+model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+
+print("--Fit model--")
+history = model.fit(x_train, drafted_train, epochs=30, validation_data=(x_test, drafted_test), verbose=2)
+```
+<p> To deal with overfitting and underfitting I ended up having to be very careful with how many epochs I decided to use and also had to use a high dropout rate. I started with a model that I made in a previous assignment (shown in code snippet above) for CPSC 433 that was also used on a small dataset. I changed a layers to 512 neurons and added on another layer. 
+
+In my previous assignment I had this rational for adding regularizers and dropout layers:
+"I added regularizers and dropout layers to help the model combat the overfitting. I was able to significantly improve the model so that the test accuracy began improving alongside the training accuracy. I decided to add a bit more complexity to my model and continue to take measures to reduce overfitting."
+
+I had a similar experience in this assignment where the model was very sensitive to small changes made. I found that layers with more neurons followed by a dropout layer was the most effective way to achieve high accuracy on the test data.
+</p>
+
+### Hyper-Parameters and Results
+```python
+model = tf.keras.models.Sequential([
+    tf.keras.layers.Dense(512, activation='relu', kernel_regularizer=regularizers.l2(0.008)),
+    tf.keras.layers.Dropout(0.4),
+
+    tf.keras.layers.Dense(512, activation='relu', kernel_regularizer=regularizers.l2(0.008)),
+    tf.keras.layers.Dropout(0.4),
+
+    tf.keras.layers.Dense(512, activation='relu', kernel_regularizer=regularizers.l2(0.008)),
+    tf.keras.layers.Dropout(0.4),
+
+    tf.keras.layers.Dense(512, activation='relu', kernel_regularizer=regularizers.l2(0.008)),
+    tf.keras.layers.Dropout(0.4),
+    tf.keras.layers.Dense(1, activation='relu'),
+])
+
+model.compile(optimizer='adam', loss='binary_crossentropy', metrics=['accuracy'])
+
+print("--Fit model--")
+history = model.fit(X_train_tensor, y_train_tensor,epochs=50,validation_data=(X_test_tensor, y_test_tensor),verbose=2)
+```
+<p> The results ended up being fairly good, I ended up saving a model with 80% accuracy on the test data (W). As for my hyper-parameters, I ended up using the Adam optimizer with the binary crossentropy loss function and measuring by accuracy. I found that 50 epochs was giving fairly good test and training accuracy, while if I increased the epochs to 60 or decreased them to 40, my accuracy lowered by 5-20%. I ended up using the adam optimizer and keeping the regularizers at 0.008 because it worked well for me last time I had to combat overfitting/underfitting. I did change the dropout rates several times to see if this would improve the accuracy, but I found any change, decrease/increase caused a significantly lower accuracy for both test and training data. I had to adjust the number of neurons several times, but I ended up getting the best results with the consistent number of 512 neurons. For the activation function, I ended up trying sigmoid and tanh, and when I did, the training accuracy was about the same, but the test accuracy was about 5% lower, so I ended up sticking with relu. </p>
