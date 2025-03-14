@@ -14,4 +14,4 @@
 
 <p> See the screenshot below to get a better idea of what the data looks like. </p>
 
-![Calories Burnt Prediction Dataset Table Screenshot](Participation/cal_burnt_prediction_data_screenshot.png)
+![Calories Burnt Prediction Dataset Table Screenshot](Images/cal_burnt_prediction_data_screenshot.png)
