@@ -167,6 +167,52 @@ model.fit(x_train, y_train, epochs=60, batch_size=128, validation_data=(x_test, 
 
 
 ## Main 4
+### Additional Changes to Model
+<p> I ended up making several changes to my original model, first I added in my categorical data using one-hot-encoding. </p>
+
+```python 
+# Added one-hot encoding for Stage 4
+# Adapted from previous assignment for 433
+gender_categories = ['male', 'female'] 
+gender_lookup = tf.keras.layers.StringLookup(vocabulary=gender_categories, output_mode='one_hot')
+
+gender_train = gender_lookup(np.array(X_train['Gender']))
+gender_test = gender_lookup(np.array(X_test['Gender']))
+
+X_train = X_train.drop(columns=['Gender'])
+X_test = X_test.drop(columns=['Gender'])
+
+X_train = np.concatenate([X_train, gender_train.numpy()], axis=1)
+X_test = np.concatenate([X_test, gender_test.numpy()], axis=1)
+```
+<p> The reason I decided to use one-hot encoding is because a linear regression model can confuse the values 0 and 1 to have meaning, where here they are just categories that should not be taken to be male or female is 100% and male or female is 0%. I ended up implementing it by adapting code for one-hot encoding from a previous assignment I wrote for CPSC 433. </p>
+
+### Dealing with Overfitting and Underfitting
+```python
+model3 = tf.keras.Sequential([
+    tf.keras.layers.Dense(512, activation='relu', kernel_regularizer=regularizers.l2(0.005)),
+    tf.keras.layers.Dropout(0.3),
+
+    tf.keras.layers.Dense(256, activation='relu', kernel_regularizer=regularizers.l2(0.005)),
+    tf.keras.layers.Dropout(0.2),
+
+    tf.keras.layers.Dense(128, activation='relu', kernel_regularizer=regularizers.l2(0.005)),
+    tf.keras.layers.Dropout(0.2),
+
+    tf.keras.layers.Dense(1, activation='linear'),
+])
+
+model3.compile(optimizer='adam', loss='mse', metrics=['mae']) 
+model3.fit(x_train, y_train, epochs=50, batch_size=128, validation_data=(x_test, y_test), verbose=2)
+```
+<p> The other changes I made all had to do with the model. After completing Part 3, I decided to add regularization into my model. I ended up reducing the dropout rate because it seemed like there was underfitting due to the model not being able to pickup patterns based on the high dropout in combination with regularization. I reduced the regularization from 0.008 to 0.005 from my Part 3 model. I did try reducing it further, but it ended up lowering the accuracy, so I left it at 0.005. I also tried increasing and decreasing the neurons, epochs and amount of layers, but this resulted in MAE's of about ~15-30 which is significantly worse then my current best. </p>
+
+### Results 
+<img src="Images/stage4_MAE.png" alt="" width="400"/>
+<p> Overall the changes that I made after completing Parts 2 & 3 and Stages 1-3, resulted in my model's MAE for test data to be ~0.8818, about 0.3 better than all the previous models. I thought this was a big improvement as all other changes that I had attempted, resulted in high MAE's. </p>
+
+### Additional Model Decisions
+<p> There are no additional decisions I made for my model that were not covered in previous sections. </p>
 
 # Part 1
 ### Hyper-parameters 
