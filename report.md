@@ -106,9 +106,61 @@ model.fit(x_train, y_train, epochs=10, batch_size=128, validation_data=(x_test, 
 ### Current Accuracy 
 
 <img src="Images/stage2_MAE.png" alt="" width="400"/>
-<p> The current accuracy of my data I have a rough train MAE of 2.3371 and a rough test MAE of 2.3371 as well. These outputs when perfect will be 0.0. Based on the current MAE's we can see there is some room for improvement here. The mean average error measures how many calories off from the actual value that the model is guessing. This is surprisingly accurate (imo) due to the simplicity of the model. </p>
+<p> The current accuracy of my data I have a rough train MAE of 2.2424 and a rough test MAE of 2.1668 as well. These outputs when perfect will be 0.0. Based on the current MAE's we can see there is some room for improvement here. The mean average error measures how many calories off from the actual value that the model is guessing. This is surprisingly accurate (imo) due to the simplicity of the model. </p>
 
 ## Main 3
+### Visualization of Predicted vs. Actual Data
+
+<img src="Main/Stage 3/plot1.jpg" alt="" width="600"/>
+<p> I chose to visualize the calorie predictions with the Duration column. The reason is because I noticed a strong correlation between duration of workout and calories burned in the data set and the visualizations I did earlier, I thought it would be interesting to see if the model was able to use this to accurately predict the calories burned based on the strong correlation. This graph is using the stage 2 model and is quite accurate the predictions (orange) are fairly close to the actual (blue). I tried plotting the stage 3 model to see if it would be noticeably different and it was difficult to see any major differences between the two graphs. I ended up asking ChatGPT how I could see the improvement because the MAE improved quite a bit. I ended up receiving a suggestion to plot the errors by subtracting y_test from y_test_pred. That lead to the following two graphs being produced where there is a noticeable difference where in the second graph, there is less deviation from the actual (red line). </p>
+
+<img src="Main/Stage 3/plot2.jpg" alt=""/>
+
+<img src="Main/Stage 3/plot3.jpg" alt=""/>
+
+### Changes to my Model
+
+<p>  I had to make many changes to improve the accuracy of my model from the first version in stage 2. I first began by adding in 3 more hidden layers all with less neurons than in the first model, two layers with 32 neurons and one with 16 neurons, all with relu activation function. This led to a significant decrease in performance with the MAE being anywhere between 9.0-18.0 depending on which layers I included and the number of epochs. I noticed as I increased the number of epochs to 200 or 500 the accuracy was significantly worse as well with the MAE around 15. </p>
+
+
+```python
+# Stage 2 Model and Hyper-Parameters
+import tensorflow as tf
+
+model = tf.keras.Sequential([
+    tf.keras.layers.Dense(256, activation='relu'),
+    tf.keras.layers.Dropout(0.3),
+    tf.keras.layers.Dense(128, activation='relu'),
+    tf.keras.layers.Dropout(0.2),
+    tf.keras.layers.Dense(64, activation='relu'),
+    tf.keras.layers.Dense(1, activation='linear') 
+])
+
+model.compile(optimizer='adam', loss='mse', metrics=['mae']) 
+
+model.fit(x_train, y_train, epochs=10, batch_size=128, validation_data=(x_test, y_test), verbose=2)
+
+# Stage 3 Model and Hyper-Parameters
+model = tf.keras.Sequential([
+    tf.keras.layers.Dense(512, activation='relu'),
+    tf.keras.layers.Dropout(0.3),
+    tf.keras.layers.Dense(256, activation='relu'),
+    tf.keras.layers.Dropout(0.2),
+    tf.keras.layers.Dense(128, activation='relu'),
+    tf.keras.layers.Dropout(0.2),
+    
+    tf.keras.layers.Dense(1, activation='linear') 
+])
+
+model.compile(optimizer='adam', loss='mse', metrics=['mae']) 
+
+model.fit(x_train, y_train, epochs=60, batch_size=128, validation_data=(x_test, y_test), verbose=2)
+```
+<p> After seeing that the layers with smaller amounts of neurons were not working, I got rid of the layers with less neurons and tired adding layers with more neurons. I landed on having 3 layers with 512, 256 and 128 neurons. I decided to leave the optimizer as Adam as it seems to be preforming well. I ended up with 60 epochs as I found beyond that, the accuracy seemed to decrease. I left the batch size the same and added one more dropout layer after the final hidden layer. The output layer remained the same as the previous model in stage 2 with one neuron and a linear activation function. </p>
+
+<img src="Images/stage3_MAE.png" alt="" width="400"/>
+<p> As you can see from the image above, there was significant improvements from ~2.4 to ~1.3 MAE. </p>
+
 
 ## Main 4
 
