@@ -295,3 +295,8 @@ The input layer is the first convolution layer in this model, the kernel size is
 <img src="Images/notMNIST_correct_results.png" alt="" width="300"/>
 
 # Part 3
+
+<p> </p>
+<!-- https://www.geeksforgeeks.org/splitting-data-for-machine-learning-models/ -->
+<!-- https://stackoverflow.com/questions/65318931/stratifiedkfold-vs-kfold-in-scikit-learn -->
+<!-- https://www.geeksforgeeks.org/stratified-k-fold-cross-validation/ -->
