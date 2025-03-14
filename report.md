@@ -120,7 +120,7 @@ model.fit(x_train, y_train, epochs=10, batch_size=128, validation_data=(x_test, 
 
 ### Changes to my Model
 
-<p>  I had to make many changes to improve the accuracy of my model from the first version in stage 2. I first began by adding in 3 more hidden layers all with less neurons than in the first model, two layers with 32 neurons and one with 16 neurons, all with relu activation function. This led to a significant decrease in performance with the MAE being anywhere between 9.0-18.0 depending on which layers I included and the number of epochs. I noticed as I increased the number of epochs to 200 or 500 the accuracy was significantly worse as well with the MAE around 15. </p>
+<p>  I ended up making small changes to the model from Stage 2 rather than using the same idea that I had in Part 2, because in Part 2 I changed the model entirely, here I decided to make adjustments as I was still seeing significant improvements to the MAE.x I had to make many changes to improve the accuracy of my model from the first version in stage 2. I first began by adding in 3 more hidden layers all with less neurons than in the first model, two layers with 32 neurons and one with 16 neurons, all with relu activation function. This led to a significant decrease in performance with the MAE being anywhere between 9.0-18.0 depending on which layers I included and the number of epochs. I noticed as I increased the number of epochs to 200 or 500 the accuracy was significantly worse as well with the MAE around 15. </p>
 
 
 ```python
